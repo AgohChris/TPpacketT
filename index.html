@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Packet Tracer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'Roboto Mono', monospace; }
+        .step-section { border-bottom: 1px solid #e2e8f0; padding-bottom: 2.5rem; margin-bottom: 2.5rem; }
+        .config-block { display: none; }
+        @media print { .no-print { display: none; } .step-section { page-break-inside: avoid; } }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+    <!-- Header / Identification -->
+    <header class="bg-slate-50 border-b border-slate-200 py-12">
+        <div class="max-w-4xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                <!-- Logo repositionné et dimensionné proprement -->
+                <div class="shrink-0">
+                    <img src="logo2.png" alt="logo neopy" class="w-24 h-24 object-contain" onerror="this.style.background='#f1f5f9'; this.style.padding='10px'; this.style.borderRadius='8px';">
+                </div>
+                
+                <div class="text-center md:text-left">
+                    <h1 class="text-3xl font-bold tracking-tight text-slate-900 uppercase">Projet Packet Tracer</h1>
+                    <p class="text-slate-600 mt-1 text-lg font-medium">Infrastructure d'entreprise de formation informatique</p>
+                    
+                    <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-4 no-print">
+                        <div class="text-[10px] font-bold text-slate-500 border border-slate-300 px-3 py-1 uppercase tracking-tighter">Révision : 1.2</div>
+                        <div class="text-[10px] font-bold text-slate-500 border border-slate-300 px-3 py-1 uppercase tracking-tighter">Public : Étudiants Réseaux</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-8 py-16">
+        
+        <!-- Contexte -->
+        <section class="mb-16">
+            <h2 class="text-xl font-bold text-slate-900 mb-6 uppercase tracking-wide">I. Contexte et Objectifs</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-500 uppercase mb-3">Services de l'entreprise</h3>
+                    <ul class="text-sm text-slate-700 space-y-1">
+                        <li>- Administration</li>
+                        <li>- Formateurs</li>
+                        <li>- Étudiants</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-500 uppercase mb-3">Objectifs du projet</h3>
+                    <ul class="text-sm text-slate-700 space-y-1">
+                        <li>- Isolation stricte des services (Sécurité)</li>
+                        <li>- Accès Internet généralisé</li>
+                        <li>- Mise en place de services internes (Web + DHCP)</li>
+                        <li>- Restriction d'accès : Étudiants vers Administration</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topologie -->
+        <section class="mb-16 p-6 bg-slate-50 rounded border border-slate-200">
+            <h2 class="text-sm font-bold text-slate-900 mb-4 uppercase tracking-widest text-center text-slate-500 italic">Schéma Topologique : Logique et Matériel</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs font-medium">
+                <div class="space-y-2">
+                    <p class="text-slate-500 uppercase">Matériel requis :</p>
+                    <ul class="text-slate-800">
+                        <li>- 1 Routeur (Passerelle Internet)</li>
+                        <li>- 1 Switch Principal (Core)</li>
+                        <li>- 1 Switch Secondaire (Accès)</li>
+                        <li>- 1 Serveur</li>
+                        <li>- 10 à 20 PC</li>
+                    </ul>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-slate-500 uppercase">Flux de données :</p>
+                    <p class="text-slate-800 leading-relaxed font-mono">
+                        Internet ➔ Routeur ➔ Switch Core ➔ [VLAN10 / VLAN20 / VLAN30]
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phases du Projet -->
+        <div class="space-y-4">
+            
+            <!-- Partie 1 -->
+            <div class="step-section">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">Phase 1 — Plan d'adressage IP</h3>
+                <p class="text-sm text-slate-600 mb-6">L'étudiant doit proposer un plan IP cohérent. La structure de référence imposée est la suivante :</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse border border-slate-300">
+                        <thead>
+                            <tr class="bg-slate-100 uppercase">
+                                <th class="border border-slate-300 p-3">VLAN</th>
+                                <th class="border border-slate-300 p-3">Service</th>
+                                <th class="border border-slate-300 p-3">Réseau de référence</th>
+                            </tr>
+                        </thead>
+                        <tbody class="mono">
+                            <tr><td class="border border-slate-300 p-3">10</td><td class="border border-slate-300 p-3">Administration</td><td class="border border-slate-300 p-3 font-semibold">192.168.10.0/24</td></tr>
+                            <tr><td class="border border-slate-300 p-3">20</td><td class="border border-slate-300 p-3">Formateurs</td><td class="border border-slate-300 p-3 font-semibold">192.168.20.0/24</td></tr>
+                            <tr><td class="border border-slate-300 p-3">30</td><td class="border border-slate-300 p-3">Étudiants</td><td class="border border-slate-300 p-3 font-semibold">192.168.30.0/24</td></tr>
+                            <tr><td class="border border-slate-300 p-3">99</td><td class="border border-slate-300 p-3">Management</td><td class="border border-slate-300 p-3 font-semibold">192.168.99.0/24</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Partie 2 -->
+            <div class="step-section">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">Phase 2 — Configuration de la Commutation</h3>
+                <p class="text-sm text-slate-600 mb-4 font-semibold uppercase">Tâches obligatoires :</p>
+                <ul class="text-sm text-slate-700 space-y-3 ml-4">
+                    <li class="flex gap-4"><span class="text-slate-300 font-mono">01.</span> Initialisation des VLANs sur l'ensemble de la topologie.</li>
+                    <li class="flex gap-4"><span class="text-slate-300 font-mono">02.</span> Affectation des ports utilisateurs selon la segmentation.</li>
+                    <li class="flex gap-4"><span class="text-slate-300 font-mono">03.</span> Agrégation de liens Trunk (802.1Q) entre les équipements.</li>
+                    <li class="flex gap-4"><span class="text-slate-300 font-mono">04.</span> Configuration de la liaison vers la passerelle de routage.</li>
+                </ul>
+            </div>
+
+            <!-- Partie 3 -->
+            <div class="step-section">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">Phase 3 — Routage Inter-VLAN & Sécurité</h3>
+                <p class="text-sm text-slate-600 mb-4 text-justify">Mise en place de l'architecture "Router-on-a-Stick" et gestion du filtrage de paquets.</p>
+                <div class="bg-slate-50 border border-slate-200 p-5 mb-6">
+                    <p class="text-xs font-bold text-slate-900 uppercase mb-4 tracking-wider">Matrice de contrôle d'accès (ACL) :</p>
+                    <ul class="text-xs text-slate-700 space-y-3 font-medium">
+                        <li class="flex justify-between border-b border-slate-100 pb-1 italic"><span>Formateurs ↔ Étudiants</span> <span class="text-green-600 font-bold uppercase">Autorisé</span></li>
+                        <li class="flex justify-between border-b border-slate-100 pb-1 italic"><span>Administration ↔ Serveur</span> <span class="text-green-600 font-bold uppercase">Autorisé</span></li>
+                        <li class="flex justify-between border-b border-slate-100 pb-1 italic underline decoration-red-200 decoration-2 underline-offset-4"><span>Étudiants ➔ Administration</span> <span class="text-red-600 font-bold uppercase">Interdit</span></li>
+                    </ul>
+                </div>
+                <button onclick="toggleConfig('config3')" class="no-print text-[10px] font-bold text-slate-400 hover:text-slate-900 uppercase tracking-widest">[ Consulter la syntaxe ACL ]</button>
+                <div id="config3" class="config-block mt-4">
+                    <pre class="bg-slate-900 text-slate-300 p-4 rounded text-xs mono">
+Router(config)# access-list 100 deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+Router(config)# access-list 100 permit ip any any</pre>
+                </div>
+            </div>
+
+            <!-- Partie 4 -->
+            <div class="step-section">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">Phase 4 — Accès Internet & NAT</h3>
+                <p class="text-sm text-slate-600 mb-4 font-semibold uppercase">Configuration système :</p>
+                <ul class="text-sm text-slate-700 space-y-2 ml-4 list-none italic">
+                    <li>- Mise en œuvre du NAT Overload (PAT) sur l'interface externe.</li>
+                    <li>- Configuration de la route statique par défaut (0.0.0.0/0).</li>
+                    <li>- Définition des serveurs DNS récursifs.</li>
+                </ul>
+                <div class="mt-4 p-3 bg-slate-50 border border-slate-100 text-[11px] font-bold text-slate-600 uppercase tracking-tighter">Validation attendue : Tests de connectivité IP publique et résolution FQDN.</div>
+            </div>
+
+            <!-- Partie 5 -->
+            <div class="step-section">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">Phase 5 — Services Serveur Centralisés</h3>
+                <p class="text-sm text-slate-600 mb-6 uppercase text-xs">Déploiement des services applicatifs sur l'hôte dédié :</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 border border-slate-200">
+                        <p class="text-xs font-bold mb-3 uppercase tracking-widest text-slate-400">DHCP</p>
+                        <p class="text-[11px] text-slate-700 leading-normal">Instanciation des pools d'adresses par VLAN cible.</p>
+                    </div>
+                    <div class="p-5 border border-slate-200">
+                        <p class="text-xs font-bold mb-3 uppercase tracking-widest text-slate-400">DNS</p>
+                        <p class="text-[11px] text-slate-700 leading-normal">Enregistrement de zone : <strong>intranet.local</strong></p>
+                    </div>
+                    <div class="p-5 border border-slate-200">
+                        <p class="text-xs font-bold mb-3 uppercase tracking-widest text-slate-400">WEB</p>
+                        <p class="text-[11px] text-slate-700 leading-normal">Hébergement et publication du portail interne.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partie 6 -->
+            <div class="step-section border-b-0">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">Phase 6 — Sécurité Appliquée (Hardening)</h3>
+                <p class="text-sm text-slate-600 mb-8 font-semibold uppercase underline underline-offset-8 decoration-slate-200 decoration-2">Directives de sécurisation des équipements :</p>
+                <div class="grid md:grid-cols-2 gap-10 text-xs">
+                    <div class="space-y-4">
+                        <p class="font-bold text-slate-900 uppercase tracking-tight">Sécurité des accès physiques :</p>
+                        <ul class="space-y-2 text-slate-700 leading-relaxed">
+                            <li class="flex gap-2 font-medium"><span>-</span> Activation du Port Security (Mode : Sticky MAC).</li>
+                            <li class="flex gap-2 font-medium"><span>-</span> Désactivation administrative (Shutdown) des interfaces inactives.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="font-bold text-slate-900 uppercase tracking-tight">Sécurité des accès logiques :</p>
+                        <ul class="space-y-2 text-slate-700 leading-relaxed">
+                            <li class="flex gap-2 font-medium"><span>-</span> Implémentation du VLAN de Management (ID: 99).</li>
+                            <li class="flex gap-2 font-medium"><span>-</span> Déploiement du protocole SSH v2 (Accès VTY chiffré).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Partie 7 -->
+            <div class="step-section">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 uppercase tracking-tight">
+                    Phase 7 — Diagnostic & Validation Technique (Obligatoire)
+                </h3>
+
+                <p class="text-sm text-slate-600 mb-6 text-justify">
+                    L’étudiant doit démontrer la maîtrise du diagnostic réseau en fournissant 
+                    des preuves techniques issues des équipements. Aucune validation ne sera 
+                    acceptée sans éléments de vérification.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-10 text-xs">
+
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-bold text-slate-900 uppercase tracking-tight mb-2">
+                                Vérifications de couche 2 :
+                            </p>
+                            <ul class="space-y-2 text-slate-700 leading-relaxed">
+                                <li>- Affichage de la table MAC Address du switch.</li>
+                                <li>- Vérification de l’appartenance des ports aux VLAN.</li>
+                                <li>- Analyse du trunk (802.1Q actif).</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-slate-900 uppercase tracking-tight mb-2">
+                                Vérifications de couche 3 :
+                            </p>
+                            <ul class="space-y-2 text-slate-700 leading-relaxed">
+                                <li>- Table de routage du routeur.</li>
+                                <li>- Vérification des sous-interfaces (Router-on-a-Stick).</li>
+                                <li>- Test de connectivité inter-VLAN (ping ciblé).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-bold text-slate-900 uppercase tracking-tight mb-2">
+                                Vérifications NAT :
+                            </p>
+                            <ul class="space-y-2 text-slate-700 leading-relaxed">
+                                <li>- Table de translation NAT active.</li>
+                                <li>- Test d’accès à une IP publique.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-slate-900 uppercase tracking-tight mb-2">
+                                Vérifications ACL :
+                            </p>
+                            <ul class="space-y-2 text-slate-700 leading-relaxed">
+                                <li>- Test d’interdiction Étudiants ➔ Administration.</li>
+                                <li>- Affichage des compteurs d’ACL (hit count).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+                    Toute configuration doit être accompagnée d'une preuve technique (capture ou sortie CLI).
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Livrables -->
+        <section class="mt-16 bg-slate-900 p-10 rounded text-white shadow-lg">
+            <h2 class="text-xl font-bold mb-10 uppercase tracking-[0.3em] text-center border-b border-slate-700 pb-5">Livrables du Projet</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center">
+                <div class="space-y-3"><p class="text-white text-base">01</p><p>Schéma Réseau</p></div>
+                <div class="space-y-3"><p class="text-white text-base">02</p><p>Plan Adressage</p></div>
+                <div class="space-y-3"><p class="text-white text-base">03</p><p>Fichier .PKT</p></div>
+                <div class="space-y-3"><p class="text-white text-base">04</p><p>Script Commandes</p></div>
+                <div class="space-y-3"><p class="text-white text-base">05</p><p>Journal de Tests</p></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 py-20 text-center">
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.5em]">neopy - Ingénierie Réseau - 2025</p>
+    </footer>
+
+    <script>
+        const SOLUTIONS_LOCKED = true;
+
+        function toggleConfig(id) {
+            if (SOLUTIONS_LOCKED) {
+                alert("ACCÈS RESTREINT : La consultation des commandes de référence n'est pas autorisée pour cette session.");
+                return;
+            }
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === "block") ? "none" : "block";
+        }
+    </script>
+</body>
+</html>
