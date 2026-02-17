@@ -40,29 +40,43 @@
 
     <main class="max-w-4xl mx-auto px-8 py-16">
         
-        <!-- Contexte -->
-        <section class="mb-16">
-            <h2 class="text-xl font-bold text-slate-900 mb-6 uppercase tracking-wide">I. Contexte et Objectifs</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-sm font-bold text-slate-500 uppercase mb-3">Services de l'entreprise</h3>
-                    <ul class="text-sm text-slate-700 space-y-1">
-                        <li>- Administration</li>
-                        <li>- Formateurs</li>
-                        <li>- Étudiants</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-sm font-bold text-slate-500 uppercase mb-3">Objectifs du projet</h3>
-                    <ul class="text-sm text-slate-700 space-y-1">
-                        <li>- Isolation stricte des services (Sécurité)</li>
-                        <li>- Accès Internet généralisé</li>
-                        <li>- Mise en place de services internes (Web + DHCP)</li>
-                        <li>- Restriction d'accès : Étudiants vers Administration</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+     <section class="mb-16">
+    <h2 class="text-xl font-bold text-slate-900 mb-6 uppercase tracking-wide">
+        I. Contexte Opérationnel
+    </h2>
+
+    <div class="space-y-6 text-sm text-slate-700 leading-relaxed text-justify">
+
+        <p>
+        L’entreprise NeoPy Formation est un centre d’apprentissage en informatique accueillant
+        quotidiennement des étudiants et des formateurs dans ses locaux.
+        </p>
+
+        <p>
+        Le réseau actuel a été installé sans réelle architecture. Tous les postes sont connectés
+        sur le même réseau local. Cette situation provoque plusieurs incidents :
+        </p>
+
+        <ul class="list-disc ml-6 space-y-2">
+            <li>Les étudiants accèdent aux machines administratives.</li>
+            <li>Des modifications accidentelles ont déjà supprimé des documents internes.</li>
+            <li>Le réseau devient lent lors des travaux pratiques.</li>
+            <li>Impossible d’identifier l’origine d’un problème réseau.</li>
+            <li>Le personnel technique ne peut pas administrer les équipements à distance de manière sécurisée.</li>
+        </ul>
+
+        <p>
+        La direction décide donc de restructurer complètement l’infrastructure afin de séparer les
+        usages, sécuriser les accès et permettre l’hébergement de services internes.
+        </p>
+
+        <p class="font-semibold">
+        Vous êtes chargé de concevoir et déployer la nouvelle architecture réseau de l’établissement.
+        </p>
+
+    </div>
+</section>
+
 
         <!-- Topologie -->
         <section class="mb-16 p-6 bg-slate-50 rounded border border-slate-200">
